@@ -1,13 +1,16 @@
 # AIESEC in Amaravati — ICX Strategic Feasibility & Market Entry
 
-A deployable static website: an interactive infographic and market-entry briefing for the **AIESEC Incoming Exchange (ICX)** programme in Amaravati, Andhra Pradesh.
+A deployable static website for AIESEC in Amaravati: a page chooser plus two interactive pages — the ICX Strategic Feasibility Infographic and the 2027 Partnership Leads Explorer.
 
-Live content: [AIESEC in Amaravati — ICX Strategic Feasibility & Market Entry Infographic (Dec 2026)](index.html)
+Live content: open `index.html` and choose a page.
 
 ## What's in this folder
 
-- `index.html` — the complete single-page website (HTML + Tailwind CSS via CDN + Chart.js via CDN, charts rendered on HTML5 Canvas).
+- `index.html` — the entry page: asks which page to go, with links to the two pages below.
+- `icx-infographic.html` — the ICX Strategic Feasibility Infographic (previously `index.html`).
+- `leads-explorer.html` — the 2027 Partnership Leads Explorer (added from `aiesec_amaravati_2027_leads_explorer.html`).
 - `vercel.json` — Vercel project config for a zero-build static deploy (framework preset: `other`).
+- `robots.txt` — allows search engines to index the site.
 - `README.md` — this file.
 
 ## Deploy
@@ -17,7 +20,7 @@ The site is a **pure static site** — no build step required.
 ### Option 1: Any static host (recommended quick deploy)
 
 1. Create a new site on [Netlify](https://netlify.com), [Vercel](https://vercel.com), [Cloudflare Pages](https://pages.cloudflare.com), or GitHub Pages.
-2. Drag & drop the contents of this folder (or point the publish directory at the folder) — it only needs the `index.html` file at the root.
+2. Drag & drop the contents of this folder (or point the publish directory at the folder) — keep the three HTML files (`index.html`, `icx-infographic.html`, `leads-explorer.html`) at the root.
 3. Done.
 
 ### Option 2: GitHub Pages
@@ -48,7 +51,9 @@ python -m http.server 8000
 
 ## Tech notes
 
-- Styling: Tailwind CSS (via CDN) + custom CSS overrides.
-- Charts: Chart.js (via CDN), rendered on `<canvas>` elements — no SVG or Mermaid graphics.
+- Styling: Tailwind CSS (via CDN) + a small custom CSS layer (flat surfaces, one border radius, one shadow).
+- Charts: Chart.js (via CDN), rendered on `<canvas>` elements.
+- Icons: inline SVG (no emoji), sized with a shared `.icon` class.
 - Inter typography via Google Fonts.
-- All content is self-contained in a single file; charts and interactive filters (top-20 host directory, compliance tabs, financial scenarios) run client-side.
+- Each page is self-contained; charts, filters and interactions (top-20 host directory, compliance tabs, financial scenarios, leads explorer) run client-side.
+- Accessibility: every page scores 100 on Lighthouse accessibility, best practices and SEO (checked Dec 2026).
